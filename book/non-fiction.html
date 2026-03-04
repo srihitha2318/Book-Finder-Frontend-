@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Finder - All Book Details</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f9fafb;
+      color: #333;
+      padding-top: 100px; /* spacing for nav */
+      text-align: center;
+    }
+
+    nav {
+      background-color: rgb(2, 2, 51);
+      padding: 1.5rem 0;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-size: 32px;
+      color: #1f2937;
+    }
+
+    .book {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+    }
+
+    .buy-button {
+      background-color: rgb(2, 2, 51);
+      color: white;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal img {
+      width: 150px;
+      margin-bottom: 15px;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      color: #555;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+      <li><a href="login.html">LOGIN/REGISTER</a></li>
+      <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <h1>Available Books</h1>
+
+  <div class="book">
+    <h2>The Alchemist</h2>
+    <p>Author:Paulo Coelho</p>
+    <p>An inspiring tale of a shepherd boy on a journey to discover his destiny, filled with spiritual insight and adventure.</p>
+    <button class="buy-button" onclick="showModal('alchemist')">Buy Now</button>
+  </div>
+
+  <div class="book">
+    <h2>Atomic Habits</h2>
+    <p>Author:James Clear</p>
+    <p>A powerful guide on building good habits and breaking bad ones using science-backed strategies.
+    </p>
+    <button class="buy-button" onclick="showModal('habits')">Buy Now</button>
+  </div>
+
+  <div class="book">
+    <h2>Rich Dad Poor Dad</h2>
+    <p>Author: Robert T. Kiyosaki</p>
+    <p>This classic personal finance book challenges traditional money beliefs and promotes financial literacy.
+    </p>
+    <button class="buy-button" onclick="showModal('richdad')">Buy Now</button>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" onclick="hideModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="close" onclick="hideModal()">&times;</span>
+      <img id="bookImage" src="" alt="Book Cover" />
+      <h2 id="bookTitle"></h2>
+      <p id="bookPrice"></p>
+      <button class="buy-button"><a href="address.html">process to Buy</a></button>
+    </div>
+  </div>
+
+  <script>
+    const bookData = {
+      alchemist: {
+        title: "The Alchemist",
+        image: "the alchemist.jpg",
+        price: "₹349"
+      },
+      habits: {
+        title: "Atomic Habits",
+        image: "https://m.media-amazon.com/images/I/91bYsX41DVL.jpg",
+        price: "₹420"
+      },
+      richdad: {
+        title: "Rich Dad Poor Dad",
+        image: "https://m.media-amazon.com/images/I/81bsw6fnUiL.jpg",
+        price: "₹299"
+      }
+    };
+
+    function showModal(bookKey) {
+      const book = bookData[bookKey];
+      document.getElementById('bookTitle').textContent = book.title;
+      document.getElementById('bookImage').src = book.image;
+      document.getElementById('bookPrice').textContent = "Price: " + book.price;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function hideModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

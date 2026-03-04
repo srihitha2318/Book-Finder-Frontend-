@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose Language - Book Finder</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f9fafb;
+      color: #333;
+    }
+
+    nav {
+      background-color: rgb(2, 2, 51);
+      padding: 2rem 0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 100px auto 40px auto;
+      padding: 0 1rem;
+      text-align: center;
+    }
+
+    .container h1 {
+      font-size: 32px;
+      color: #1f2937;
+      margin-bottom: 30px;
+    }
+
+    .language-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .language-card {
+      background-color: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-size: 18px;
+      color: #2c3e50;
+    }
+
+    .language-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    a.language-card {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <ul>
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+      <li><a href="login.html">LOGIN/REGISTER</a></li>
+      <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <!-- Language Selection -->
+  <div class="container">
+    <h1>Select Language</h1>
+    <div class="language-grid">
+      <a href="booktype.html" class="language-card">English</a>
+      <a href="booktype.html" class="language-card">Hindi</a>
+      <a href="booktype.html" class="language-card">Telugu</a>
+      <a href="booktype.html" class="language-card">Tamil</a>
+      <a href="booktype.html" class="language-card">Kannada</a>
+      <a href="booktype.html" class="language-card">Malayalam</a>
+    </div>
+  </div>
+
+</body>
+</html>
